@@ -9,3 +9,4 @@ seaborn
 pandas
 numpy
 tqdm
+gradio==6.29.1

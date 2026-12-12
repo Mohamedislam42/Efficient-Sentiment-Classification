@@ -1,3 +1,16 @@
+---
+title: Efficient Sentiment Classification
+emoji: ⚡
+colorFrom: indigo
+colorTo: purple
+sdk: gradio
+sdk_version: 6.29.1
+python_version: "3.12"
+app_file: app.py
+pinned: false
+license: mit
+---
+
 # Efficient Sentiment Classification — LoRA & Knowledge Distillation
 
 A parameter-efficient NLP pipeline that combines **LoRA (Low-Rank Adaptation)**
@@ -58,6 +71,17 @@ pandas, Weighted Random Sampling for class imbalance.
 pip install -r requirements.txt
 ```
 
+To run the demo app locally:
+
+```bash
+python app.py
+```
+
+The trained LoRA students ship as `student_sst_lora.pt` and `student_imdb_lora.pt`
+(~7 MB each). They contain only the trained weights (LoRA adapters, attention
+pooling and classifier head); the frozen DistilGPT-2 base downloads from the
+Hugging Face Hub at startup.
+
 Open `Project_Code.ipynb` in Jupyter or Google Colab and run the cells in
 order. The notebook covers:
 
@@ -69,7 +93,7 @@ order. The notebook covers:
 
 ## Live Demo
 
-Try the trained model directly: *(link to Hugging Face Space)*
+Try the trained model directly on [Hugging Face Spaces](https://huggingface.co/spaces/Mohamedislam22/efficient-sentiment-classification).
 
 ## Author
 

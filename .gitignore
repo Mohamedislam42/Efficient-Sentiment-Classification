@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.gradio/
+venv/
+.venv/
+.vscode/
+
+# Full training checkpoints (~350 MB, too large for GitHub). Use student_*_lora.pt instead.
+best_Student_*.pt
