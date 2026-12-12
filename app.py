@@ -1,4 +1,14 @@
 import os
+
+# Hugging Face ZeroGPU: `spaces` must be imported before torch touches CUDA.
+# Locally (no `spaces` package) the decorator is a no-op.
+try:
+    import spaces
+    gpu = spaces.GPU
+except ImportError:
+    def gpu(fn):
+        return fn
+
 import gradio as gr
 import torch
 import torch.nn as nn
@@ -96,6 +106,7 @@ sst_model = load_student(5, "student_sst_lora.pt", "best_Student_SST.pt")
 imdb_model = load_student(2, "student_imdb_lora.pt", "best_Student_IMDB.pt")
 
 
+@gpu
 @torch.no_grad()
 def predict(text, task):
     model = sst_model if task == "Movie Review (5-class)" else imdb_model
